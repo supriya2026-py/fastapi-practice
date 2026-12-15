@@ -9,6 +9,6 @@ class Temperature:
         return (f - 32) * 5/9
 
 # Testing
-print(Temperature.c_to_f(0))    # 32.0
-print(Temperature.f_to_c(32))  # 0.0
-print(Temperature.c_to_f(100)) # 212.0
+print(Temperature.c_to_f(0))    
+print(Temperature.f_to_c(32))  
+print(Temperature.c_to_f(100)) 
