@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 app = FastAPI()
 
-@app.get("/")
-def home():
-    return {"message": "Hello World"}
+@app.get("/students/{id}")
+def get_student(id: int):
+    return {"id": id, "name": "Priya"}
