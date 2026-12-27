@@ -26,15 +26,35 @@
 
 
 # Question 3 --- Wrong page of results
+# from fastapi import FastAPI
+# app = FastAPI()
+# books = ["A", "B", "C", "D", "E", "F", "G"]
+# @app.get("/books")
+# def get_books(page: int = 1, limit: int = 3):
+#     start = (page - 1) * limit
+#     end = start + limit
+#     return books[start:end]
+# # GET /books?page=1 should return ["A", "B", "C"].
+
+
+# Question 4 --- 500 error while filtering
 from fastapi import FastAPI
 app = FastAPI()
-books = ["A", "B", "C", "D", "E", "F", "G"]
-@app.get("/books")
-def get_books(page: int = 1, limit: int = 3):
-    start = (page - 1) * limit
-    end = start + limit
-    return books[start:end]
-# GET /books?page=1 should return ["A", "B", "C"].
+products = [
+    {"id": 1, "name": "Pen", "price": 20},
+    {"id": 2, "name": "Bag", "price": 900},
+]
+@app.get("/products")
+def get_products(max_price: float | None = None):
+    result = products
+    if max_price is not None:
+        result = [p for p in products if p["price"] <= max_price]
+    return result
+# GET /products?max_price=100 should return only the pen. Find the exact Python error in the terminal.
+
+
+
+
 
 
 
