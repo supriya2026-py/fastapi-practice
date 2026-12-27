@@ -2,10 +2,10 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-@app.get("/users/{username}")
-def get_user(username: str):
-    return {"user": username}
+@app.get("/users/{me}")
+def get_user(me: str):
+    return {"user": me}
 
-@app.get("/users/me")
-def get_me():
+@app.get("/users/{username}")
+def get_username():
     return {"user": "the logged-in user"}
