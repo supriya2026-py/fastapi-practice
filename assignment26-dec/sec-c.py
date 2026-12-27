@@ -11,15 +11,34 @@
 
 
 # Question 2 --- Path parameter name does not match
-from fastapi import FastAPI
+# from fastapi import FastAPI
 
-app = FastAPI()
+# app = FastAPI()
 
-books = {1: "Sapiens", 2: "The Hobbit"}
+# books = {1: "Sapiens", 2: "The Hobbit"}
 
 
-@app.get("/books/{book_id}")
-def get_book(book_id: int):
-    return {"id": book_id, "title": books[book_id]}
+# @app.get("/books/{book_id}")
+# def get_book(book_id: int):
+#     return {"id": book_id, "title": books[book_id]}
 
 # GET /books/1 should return {"id": 1, "title": "Sapiens"}.
+
+
+# Question 3 --- Wrong page of results
+from fastapi import FastAPI
+app = FastAPI()
+books = ["A", "B", "C", "D", "E", "F", "G"]
+@app.get("/books")
+def get_books(page: int = 1, limit: int = 3):
+    start = (page - 1) * limit
+    end = start + limit
+    return books[start:end]
+# GET /books?page=1 should return ["A", "B", "C"].
+
+
+
+
+
+
+
