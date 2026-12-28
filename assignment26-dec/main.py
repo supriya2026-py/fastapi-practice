@@ -68,6 +68,19 @@ with open("books.json") as file:
  
 # The program should save the list into books.json and print it back.
 
+# Question 6 --- The lookup returns the wrong thing
+from fastapi import FastAPI
+app = FastAPI()
+products = [
+    {"id": 1, "name": "Pen", "price": 20},
+    {"id": 2, "name": "Bag", "price": 900},
+]
+@app.get("/products/{product_id}")
+def get_product(product_id: int):
+    for p in products:
+        if p["id"] == product_id:
+            return p
+# GET /products/2 should return the full product. Also, what does GET /products/2 return now, and what should it return?
 
 
 
