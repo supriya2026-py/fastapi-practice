@@ -38,23 +38,35 @@
 
 
 # Question 4 --- 500 error while filtering
-from fastapi import FastAPI
-app = FastAPI()
-products = [
-    {"id": 1, "name": "Pen", "price": 20},
-    {"id": 2, "name": "Bag", "price": 900},
-]
-@app.get("/products")
-def get_products(max_price: float | None = None):
-    result = products
-    if max_price is not None:
-        result = [p for p in products if p["price"] <= max_price]
-    return result
-# GET /products?max_price=100 should return only the pen. Find the exact Python error in the terminal.
+# from fastapi import FastAPI
+# app = FastAPI()
+# products = [
+#     {"id": 1, "name": "Pen", "price": 20},
+#     {"id": 2, "name": "Bag", "price": 900},
+# ]
+# @app.get("/products")
+# def get_products(max_price: float | None = None):
+#     result = products
+#     if max_price is not None:
+#         result = [p for p in products if p["price"] <= max_price]
+#     return result
+# # GET /products?max_price=100 should return only the pen. Find the exact Python error in the terminal.
 
 
 
+# Question 5 --- Saving data to a file fails
+import json
 
+books = [{"id": 1, "title": "Sapiens"}]
+
+with open("books.json", "w") as file:
+    json.dump(books, file)
+
+with open("books.json") as file:
+    print(json.load(file))
+
+ 
+# The program should save the list into books.json and print it back.
 
 
 
