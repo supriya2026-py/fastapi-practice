@@ -10,5 +10,4 @@ def repeat_3_times(func):
 @repeat_3_times
 def hello():
     print("Hello!")
-
 hello()
