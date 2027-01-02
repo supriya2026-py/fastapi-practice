@@ -1,5 +1,4 @@
 #decorator with arguments
-
 def my_decorator(func):
     def wrapper(a, b):
         print("Adding numbers...")
