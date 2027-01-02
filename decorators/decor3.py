@@ -13,7 +13,6 @@ show_profile()
 
 
 #login check decorator
-
 def login_required(func):
     def wrapper():
         user_logged_in = True
