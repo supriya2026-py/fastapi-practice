@@ -6,7 +6,6 @@ def my_decorator(func):
         func(a, b)
         print("Done!")
     return wrapper
-
 @my_decorator
 def add(a, b):
     print(a + b)
